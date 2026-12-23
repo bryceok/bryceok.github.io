@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -11,6 +12,7 @@
     <title>Suggestions</title>
 
     <style>
+
         body {
             background-image: url("https://file.garden/av3ZzRngEkzybGw6/637105.jpg");
             background-size: cover;
@@ -59,12 +61,15 @@
         .suggestion-content {
             overflow-wrap: anywhere;
         }
+
     </style>
+
 </head>
 
 <body>
 
     <h1>Suggestion</h1>
+
     <hr>
 
     <h2>Enter Your Suggestion:</h2>
@@ -94,68 +99,203 @@
 
     <div id="suggestions">
 
-        <!-- New suggestions will appear here -->
+        <!-- Suggestions are loaded here -->
 
     </div>
 
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script>
 
-        // Find our HTML elements
-        const form = document.getElementById("suggestionForm");
+        // =================================
+        // 1. SUPABASE CONNECTION
+        // =================================
 
-        const input = document.getElementById("suggestionInput");
+        const SUPABASE_URL =
+            "https://prriyflpesoelzztttmy.supabase.co";
+
+        const SUPABASE_KEY =
+            "sb_publishable_T57JYWQgjS04ajpcSzhtZw_CluJrXG-";
+
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        // =================================
+        // 2. FIND HTML ELEMENTS
+        // =================================
+
+        const form =
+            document.getElementById("suggestionForm");
+
+        const input =
+            document.getElementById("suggestionInput");
 
         const suggestionsContainer =
             document.getElementById("suggestions");
 
-        // Handle form submission
-        form.addEventListener("submit", function(event) {
+        // =================================
+        // 3. DISPLAY A SUGGESTION
+        // =================================
 
-            // Prevent the page from refreshing
-            event.preventDefault();
+        function displaySuggestion(suggestion) {
 
-            // Get the suggestion
-            const suggestion = input.value.trim();
-
-            // Create a suggestion container
             const post = document.createElement("div");
+
             post.className = "suggestion";
 
-            // Create the anonymous header
+            // Anonymous header
+
             const header = document.createElement("div");
+
             header.className = "suggestion-header";
 
-            // Create the avatar
+            // Avatar
+
             const avatar = document.createElement("img");
 
             avatar.src =
                 "https://file.garden/av3ZzRngEkzybGw6/live_default_user_avatar.png";
 
-            // Create anonymous username
+            avatar.alt = "Anonymous avatar";
+
+            // Username
+
             const username = document.createElement("p");
-            username.innerHTML = "<b>Anonymous</b>";
 
-            // Create suggestion text
+            const bold = document.createElement("b");
+
+            bold.textContent = "Anonymous";
+
+            username.appendChild(bold);
+
+            // Suggestion content
+
             const content = document.createElement("p");
-            content.className = "suggestion-content";
-            content.textContent = suggestion;
 
-            // Assemble the suggestion
+            content.className = "suggestion-content";
+
+            content.textContent = suggestion.content;
+
+            // Assemble post
+
             header.appendChild(avatar);
+
             header.appendChild(username);
 
             post.appendChild(header);
+
             post.appendChild(content);
 
-            // Add newest suggestion at the top
-            suggestionsContainer.prepend(post);
+            // Add to website
 
-            // Clear input
+            suggestionsContainer.appendChild(post);
+
+        }
+
+        // =================================
+        // 4. LOAD SUGGESTIONS
+        // =================================
+
+        async function loadSuggestions() {
+
+            const { data, error } = await supabaseClient
+
+                .from("suggestions")
+
+                .select("id, content, created_at")
+
+                .order("created_at", { ascending: false });
+
+            if (error) {
+
+                console.error("Loading error:", error);
+
+                suggestionsContainer.textContent =
+                    "Could not load suggestions.";
+
+                return;
+
+            }
+
+            // Clear previous suggestions
+
+            suggestionsContainer.replaceChildren();
+
+            // Display all suggestions
+
+            data.forEach(displaySuggestion);
+
+        }
+
+        // =================================
+        // 5. SUBMIT A SUGGESTION
+        // =================================
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            // Get suggestion
+
+            const suggestion = input.value.trim();
+
+            // Disable button while submitting
+
+            const submitButton =
+                form.querySelector('input[type="submit"]');
+
+            submitButton.disabled = true;
+
+            // Send suggestion to database
+
+            const { error } = await supabaseClient
+
+                .from("suggestions")
+
+                .insert([
+                    {
+                        content: suggestion
+                    }
+                ]);
+
+            if (error) {
+
+                console.error("Submission error:", error);
+
+                alert("Something went wrong while submitting!");
+
+                submitButton.disabled = false;
+
+                return;
+
+            }
+
+            // Clear form
+
             form.reset();
 
+            // Reload suggestions
+
+            await loadSuggestions();
+
+            // Re-enable button
+
+            submitButton.disabled = false;
+
         });
+
+        // =================================
+        // 6. LOAD SUGGESTIONS ON PAGE OPEN
+        // =================================
+
+        loadSuggestions();
 
     </script>
 
 </body>
+
 </html>
