@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html>
 
 <head>
@@ -9,7 +10,7 @@
 
     <meta name="theme-color" content="#2498BD">
 
-    <title>Suggestions</title>
+    <title>Suggest</title>
 
     <style>
 
@@ -20,9 +21,13 @@
             font-family: Arial;
         }
 
-        h1, p, h3, hr, h2 {
+        h1, h3, hr, h2,h4 {
             color: white;
+            text-align:center
         }
+      p {
+            color:white;
+      }
 
         .suggestion-form {
             margin-bottom: 20px;
@@ -60,7 +65,7 @@
         .suggestion-content {
             overflow-wrap: anywhere;
         }
-      
+
 .suggestion-date {
     font-size: 12px;
     color: #cccccc;
@@ -73,7 +78,7 @@
 
 <body>
 
-    <h1>Suggestion</h1>
+    <h1>Suggestion Box!</h1>
 
     <hr>
 
@@ -91,16 +96,21 @@
         >
 
         <input type="submit" value="Submit">
+          
+          <style>input {
+                    background-color: black;
+                    color: white;
+                    border-color: white;
+                    height: 25px;
+          }</style>
 
-        <p><b>Min 15 Chars | 100 Max Chars</b></p>
+        <h4>Min 15 Chars | 100 Max Chars</h4>
 
     </form>
 
     <hr>
 
-    <h3>Other suggestions</h3>
-
-    <hr>
+    <h3>Other Suggestions</h3>
 
     <div id="suggestions">
 
@@ -160,7 +170,7 @@
             content.className = "suggestion-content";
 
             content.textContent = suggestion.content;
-              
+
 const date = document.createElement("p");
 
 date.className = "suggestion-date";
@@ -174,7 +184,7 @@ date.textContent = new Date(
             header.appendChild(username);
 
             post.appendChild(header);
-              
+
             post.appendChild(date);
 
             post.appendChild(content);
