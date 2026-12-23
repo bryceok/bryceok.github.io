@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#2498BD">
+
+    <title>Suggestions</title>
+
+    <style>
+        body {
+            background-image: url("https://file.garden/av3ZzRngEkzybGw6/637105.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: Arial, sans-serif;
+        }
+
+        h1, p, h3, hr, h2 {
+            color: white;
+        }
+
+        .suggestion-form {
+            margin-bottom: 20px;
+        }
+
+        .suggestion-form input[type="text"] {
+            width: 280px;
+            max-width: 90%;
+            padding: 8px;
+        }
+
+        .suggestion {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.45);
+            display: block;
+        }
+
+        .suggestion-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .suggestion-header img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+        }
+
+        .suggestion-header p {
+            margin: 0;
+        }
+
+        .suggestion-content {
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Suggestion</h1>
+    <hr>
+
+    <h2>Enter Your Suggestion:</h2>
+
+    <form class="suggestion-form" id="suggestionForm">
+
+        <input
+            type="text"
+            id="suggestionInput"
+            placeholder="Press Submit To Confirm"
+            minlength="15"
+            maxlength="100"
+            required
+        >
+
+        <input type="submit" value="Submit">
+
+        <p><b>Min 15 Chars | 100 Max Chars</b></p>
+
+    </form>
+
+    <hr>
+
+    <h3>Other suggestions</h3>
+
+    <hr>
+
+    <div id="suggestions">
+
+        <!-- New suggestions will appear here -->
+
+    </div>
+
+    <script>
+
+        // Find our HTML elements
+        const form = document.getElementById("suggestionForm");
+
+        const input = document.getElementById("suggestionInput");
+
+        const suggestionsContainer =
+            document.getElementById("suggestions");
+
+        // Handle form submission
+        form.addEventListener("submit", function(event) {
+
+            // Prevent the page from refreshing
+            event.preventDefault();
+
+            // Get the suggestion
+            const suggestion = input.value.trim();
+
+            // Create a suggestion container
+            const post = document.createElement("div");
+            post.className = "suggestion";
+
+            // Create the anonymous header
+            const header = document.createElement("div");
+            header.className = "suggestion-header";
+
+            // Create the avatar
+            const avatar = document.createElement("img");
+
+            avatar.src =
+                "https://file.garden/av3ZzRngEkzybGw6/live_default_user_avatar.png";
+
+            // Create anonymous username
+            const username = document.createElement("p");
+            username.innerHTML = "<b>Anonymous</b>";
+
+            // Create suggestion text
+            const content = document.createElement("p");
+            content.className = "suggestion-content";
+            content.textContent = suggestion;
+
+            // Assemble the suggestion
+            header.appendChild(avatar);
+            header.appendChild(username);
+
+            post.appendChild(header);
+            post.appendChild(content);
+
+            // Add newest suggestion at the top
+            suggestionsContainer.prepend(post);
+
+            // Clear input
+            form.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
